@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Co-Pilot</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>Interview <em>Co-Pilot</em></h1>
+      <p>AI-powered practice that feels like the real thing</p>
+    </div>
+
+    <div id="setup">
+      <div class="setup-card">
+        <h2>Job description</h2>
+        <div class="field">
+          <textarea id="jd" placeholder="Paste the job posting here..."></textarea>
+        </div>
+      </div>
+
+      <div class="setup-card">
+        <h2>Resume (optional)</h2>
+        <div class="pdf-drop" id="pdfDrop">
+          <input type="file" id="pdfInput" accept=".pdf" />
+          <div class="pdf-drop-label">
+            <strong>Upload resume PDF</strong>
+            Click or drag &amp; drop
+          </div>
+        </div>
+        <div class="pdf-status" id="pdfStatus"></div>
+        <div class="field" style="margin-top: 0.75rem;">
+          <label>Or paste a quick summary</label>
+          <textarea id="resume" placeholder="e.g. 3 years full-stack, led team of 4, ML pipelines..." style="min-height:60px;"></textarea>
+        </div>
+      </div>
+
+      <div class="setup-card">
+        <h2>Question types</h2>
+        <div class="type-pills">
+          <button class="pill active" data-type="behavioral">Behavioral</button>
+          <button class="pill active" data-type="technical">Technical</button>
+          <button class="pill active" data-type="situational">Situational</button>
+        </div>
+      </div>
+
+      <div class="setup-card">
+        <h2>Session length</h2>
+        <div class="type-pills">
+          <button class="pill" data-count="3">3 questions</button>
+          <button class="pill active" data-count="5">5 questions</button>
+          <button class="pill" data-count="8">8 questions</button>
+        </div>
+      </div>
+
+      <div id="setup-error" class="error-msg">Please paste a job description to continue.</div>
+      <button class="start-btn" id="startBtn">Start interview session →</button>
+    </div>
+
+    <div class="interview-area" id="interviewArea">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+      <div class="question-card" id="questionCard">
+        <div class="q-meta">
+          <span class="q-type-badge" id="qTypeBadge"></span>
+          <div class="q-meta-right">
+            <button class="regen-btn" id="regenBtn">↻ New question</button>
+            <span class="q-number" id="qNumber"></span>
+          </div>
+        </div>
+        <p class="question-text" id="questionText">Loading question...</p>
+      </div>
+
+      <div class="answer-area" id="answerArea">
+        <h3>Your answer</h3>
+        <textarea id="answerBox" placeholder="Take your time. Structure your thoughts..."></textarea>
+        <div class="voice-bar">
+          <button class="mic-btn" id="micBtn">
+            <span class="mic-dot"></span>
+            <span id="micLabel">Record answer</span>
+          </button>
+          <span class="voice-status" id="voiceStatus"></span>
+        </div>
+        <div id="answer-error" class="error-msg">Please write or record an answer before submitting.</div>
+        <div class="btn-row">
+          <button class="btn-secondary" id="skipBtn">Skip</button>
+          <button class="btn-primary" id="submitBtn">Get feedback →</button>
+        </div>
+      </div>
+
+      <div class="feedback-card" id="feedbackCard">
+        <h3>Interviewer feedback</h3>
+        <div class="score-row">
+          <div class="score-num" id="scoreNum">—</div>
+          <div>
+            <div style="font-weight:500;font-size:15px;" id="scoreLabel">—</div>
+            <div class="score-label">out of 10</div>
+          </div>
+        </div>
+        <div class="feedback-text" id="feedbackText"></div>
+        <div class="btn-row" style="margin-top:1.25rem;">
+          <button class="btn-primary" id="nextBtn">Next question →</button>
+        </div>
+      </div>
+
+      <div class="summary-card" id="summaryCard">
+        <p style="font-size:13px;text-transform:uppercase;letter-spacing:0.08em;color:#888;">Session complete</p>
+        <h2>Nice work.</h2>
+        <div class="avg-score" id="avgScore">—</div>
+        <p style="color:#888;font-size:14px;">average score</p>
+        <div class="score-grid" id="scoreGrid"></div>
+        <button class="btn-primary" id="restartBtn" style="width:100%;margin-top:0.5rem;">Start a new session →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
